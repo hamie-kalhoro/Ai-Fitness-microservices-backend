@@ -1,0 +1,7 @@
+server:
+  port: 8010
+spring:
+  mongodb:
+    uri: mongodb://Hamid:Hamid@localhost:27017/activity_db?authSource=admin
+  application:
+    name: activity

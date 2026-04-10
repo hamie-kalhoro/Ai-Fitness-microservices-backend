@@ -30,6 +30,32 @@ services:
       - microservices-net
     restart: unless-stopped
 
+  mongodb:
+    container_name: fit_mongo_db
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo:/data
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=Hamid
+      - MONGO_INITDB_ROOT_PASSWORD=Hamid
+      - MONGO_INITDB_DATABASE=activity_db
+
+  mongo-express:
+    container_name: fit_mongo_express
+    image: mongo-express
+    restart: always
+    ports:
+      - "8082:8081"
+    environment:
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=Hamid
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=Hamid
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+      - ME_CONFIG_MONGODB_AUTH_DATABASE=admin
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin
+
 networks:
   microservices-net:
     driver: bridge
@@ -37,3 +63,4 @@ networks:
 volumes:
   postgres:
   pgadmin:
+  mongo:
