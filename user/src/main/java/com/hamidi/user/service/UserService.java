@@ -34,4 +34,8 @@ public class UserService {
         List<User> users = repository.findAll();
         return users.stream().map(mapper::toUserResponse).toList();
     }
+
+    public Boolean existsByUserId(Long userId) {
+        return repository.existsById(userId);
+    }
 }

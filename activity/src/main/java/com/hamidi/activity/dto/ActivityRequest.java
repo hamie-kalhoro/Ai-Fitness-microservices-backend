@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 public record ActivityRequest(
-        String userId,
+        Long userId,
         ActivityType type,
         Integer duration,
         Integer caloriesBurned,

@@ -25,7 +25,7 @@ public class ActivityController {
 
     @GetMapping
     public ResponseEntity<List<ActivityResponse>> getUserActivities(
-            @RequestHeader("X-User-Id") String userId
+            @RequestHeader("X-User-Id") Long userId
     ) {
         return ResponseEntity.ok(service.getUserActivities(userId));
     }

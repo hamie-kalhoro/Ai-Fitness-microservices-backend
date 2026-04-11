@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/WebClientConfig (snapshot).java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/WebClientConfig (snapshot).java" />
+              <option name="originalContent" value="package com.hamidi.activity.config;&#10;&#10;import org.springframework.cloud.client.loadbalancer.LoadBalanced;&#10;import org.springframework.context.annotation.Bean;&#10;import org.springframework.context.annotation.Configuration;&#10;import org.springframework.web.reactive.function.client.WebClient;&#10;&#10;@Configuration&#10;public class WebClientConfig {&#10;&#10;    @Bean&#10;    @LoadBalanced&#10;    public WebClient.Builder webClient() {&#10;        return WebClient.builder();&#10;    }&#10;&#10;    @Bean&#10;    public WebClient userServiceWebClient(WebClient.Builder webClientBuilder) {&#10;        return webClientBuilder.baseUrl(&quot;http://USER-SERVICE&quot;).build();&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="package com.hamidi.activity.config;&#10;&#10;import org.springframework.cloud.client.loadbalancer.LoadBalanced;&#10;import org.springframework.context.annotation.Bean;&#10;import org.springframework.context.annotation.Configuration;&#10;import org.springframework.web.reactive.function.client.WebClient;&#10;&#10;@Configuration&#10;public class WebClientConfig {&#10;&#10;    @Bean&#10;    @LoadBalanced&#10;    public WebClient.Builder webClient() {&#10;        return WebClient.builder();&#10;    }&#10;&#10;    @Bean&#10;    public WebClient userServiceWebClient(WebClient.Builder webClientBuilder) {&#10;        return webClientBuilder.baseUrl(&quot;http://user-service&quot;).build();&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

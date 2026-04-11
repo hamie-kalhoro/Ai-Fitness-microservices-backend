@@ -16,13 +16,21 @@ public class ActivityService {
 
     private final ActivityRepository repository;
     private final ActivityMapper mapper;
+    private final UserValidationService userValidationService;
 
-    public ActivityResponse addActivity(ActivityRequest request) {
+    public ActivityResponse addActivity(ActivityRequest request) throws RuntimeException {
+        boolean isValidUser = userValidationService.validateUser(
+                mapper.toActivity(request)
+                        .getUserId()
+        );
+        if (!isValidUser) {
+            throw new RuntimeException("User not found or invalid");
+        }
         Activity activity = repository.save(mapper.toActivity(request));
         return mapper.toActivityResponse(activity);
     }
 
-    public List<ActivityResponse> getUserActivities(String userId) {
+    public List<ActivityResponse> getUserActivities(Long userId) {
         List<Activity> activities = repository.findByUserId(userId);
         return activities.stream().map(mapper::toActivityResponse)
                 .toList();

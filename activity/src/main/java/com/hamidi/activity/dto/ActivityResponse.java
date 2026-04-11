@@ -7,7 +7,7 @@ import java.util.Map;
 
 public record ActivityResponse(
         String id,
-        String userId,
+        Long userId,
         ActivityType type,
         Integer duration,
         Integer caloriesBurned,

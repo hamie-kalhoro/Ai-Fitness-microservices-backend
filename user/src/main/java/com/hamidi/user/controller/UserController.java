@@ -33,4 +33,9 @@ public class UserController {
     ) {
         return ResponseEntity.ok(service.registerUser(request));
     }
+
+    @GetMapping("/{userId}/validate")
+    public ResponseEntity<Boolean> validateUser(@PathVariable Long userId) {
+        return ResponseEntity.ok(service.existsByUserId(userId));
+    }
 }
